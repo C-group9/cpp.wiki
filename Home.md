@@ -1,0 +1,1 @@
+[C와 C++의 호환성](https://en.wikipedia.org/wiki/Compatibility_of_C_and_C%2B%2B)
