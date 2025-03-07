@@ -5,18 +5,18 @@ C++은 C언어에 class가 추가된 언어로 객체지향 프로그래밍이 �
 
 * C
 `# include <studio.h>
- int main(void){
-  printf("Hello world");
-  retrun 0;
+int main(void){
+printf("Hello world");
+retrun 0;
 }
 `
 
 * C++
 `# include <iostream>
- using namespace std;
+using namespace std;
  
- int main(void){
-  cout<<"Hello world";
-  retrun 0;
+int main(void){
+cout<<"Hello world";
+retrun 0;
 `
 
