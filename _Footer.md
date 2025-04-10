@@ -1,3 +1,4 @@
 * [1주차: c와 cpp의 차이](https://github.com/C-group9/cpp/wiki/1%EC%A3%BC%EC%B0%A8:-C%EC%99%80-Cpp-%EC%B0%A8%EC%9D%B4)
 * [2주차: OOP (객체지향프로그래밍)](https://github.com/C-group9/cpp/wiki/2%EC%A3%BC%EC%B0%A8:-OOP-(%EA%B0%9D%EC%B2%B4%EC%A7%80%ED%96%A5%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D))
 * [3주차: 메모리구조](https://github.com/C-group9/cpp/wiki/3%EC%A3%BC%EC%B0%A8:--%EB%A9%94%EB%AA%A8%EB%A6%AC-%EA%B5%AC%EC%A1%B0)
+* [6주차: 복사생성자/복사대입연산자, shallow copy/deep copy](https://github.com/C-group9/cpp/wiki/6%EC%A3%BC%EC%B0%A8:-%EB%B3%B5%EC%82%AC%EC%83%9D%EC%84%B1%EC%9E%90-%EB%B3%B5%EC%82%AC%EB%8C%80%EC%9E%85%EC%97%B0%EC%82%B0%EC%9E%90,-shallow-copy-deep-copy-%EC%A0%95%EB%A6%AC)
