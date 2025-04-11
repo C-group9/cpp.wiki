@@ -1,4 +1,4 @@
-복사생성자: 객체가 생성될 때 다른 객체를 복사해서 초기화하는 생성자, 복사생성자는 기본적으로 shallow copy를 수행함으로 해당 객체의 크기가 큰 경우 성능적인 문제가 발생 가능 
+복사생성자: 이미 존재하는 객체를 사용해서 새로운 객체를 만들 때 호출되는 생성자, 복사생성자는 기본적으로 shallow copy를 수행함으로 해당 객체의 크기가 큰 경우 성능적인 문제가 발생 가능 
 
 * 복사 생성자를 사용하여 person객체 복사
 ```ruby
@@ -96,3 +96,43 @@ int main() {
     return 0;
 }
 ```
+***
+* shallow copy: 객체를 복사할 때 객체의 실제 값이 아닌 참조값(주소값)을 복사하는 것
+```ruby
+class A {
+public:
+    A(char* str);
+    ~A() { delete[] str; }
+private:
+    char* str;
+    int len;
+}
+
+A::A(char* string) {
+    len = strlen(string);
+    str = new char[len+1];
+    
+    strcpy_s(str, len, string);
+}
+
+int main() {
+    A a("abc");
+    A b = a;
+    return 0;
+}
+```
+해당 예제는 문자열을 저장하는 A라는 클래스에 문자열을 동적할당하고 디폴트 복사 생성자를 활용해서 b에 해당 클래스를 복사하는 예제이다. 만약 해당 코드를 컴파일하고 실행하면 소멸자에서 이미 free한 data를 free할 수 없다고 에러를 낼 것이다. 
+
+디폴트 복사생성자는 shallow copy를 수행하기 때문에 이러한 에러가 발생된다. b.str은 a.str의 포인터를 가리키는 포인터일 뿐 자기 자신의 메모리 공간을 갖고 있지 않다. 따라서 A나 B 둘 중 하나의 소멸자가 호출되었을 때 해당 문자열의 주소는 delete에 의해서 할당해제되고 나머지 하나의 소멸자가 호출될 때 이미 할당 해제된 메모리 영역을 delete하려고 시도함으로써 에러가 발생하게 되는 것이다. 
+
+***
+
+* deep copy: 참조값이 아닌 인스턴스를 새로 복사하여 실제값을 복사하는 것 
+```ruby
+A::A(const A& a) {
+    len = a.len;
+    str = new str[len+1];
+    strcpy_s(str, len, a.str);
+}
+```
+복사 생성자를 재정의하여 deep copy를 수행, A의 소멸자와 B의 소멸자가 호출될 때 각 메모리 공간에서 str을 해제해도 에러가 발생하지 않는다.
